@@ -1,0 +1,3 @@
+CREATE DATABASE IF NOT EXISTS monitor CHARACTER SET utf8mb4;
+CREATE USER IF NOT EXISTS 'monitor'@'%' IDENTIFIED BY 'monitor';
+GRANT ALL PRIVILEGES ON monitor.* TO 'monitor'@'%';

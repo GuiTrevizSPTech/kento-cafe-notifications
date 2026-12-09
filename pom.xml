@@ -49,16 +49,6 @@
             <scope>runtime</scope>
         </dependency>
 
-        <!-- Migrations do banco próprio -->
-        <dependency>
-            <groupId>org.flywaydb</groupId>
-            <artifactId>flyway-core</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.flywaydb</groupId>
-            <artifactId>flyway-mysql</artifactId>
-        </dependency>
-
         <!-- Testes: JUnit 5, Mockito e AssertJ -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
