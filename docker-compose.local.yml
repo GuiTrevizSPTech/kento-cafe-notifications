@@ -1,0 +1,31 @@
+# SÓ para desenvolvimento local: sobe o que é "infraestrutura" (MySQL + RabbitMQ).
+# Back, monitor e front rodam fora do Docker (IDE / mvn / npm), o que facilita debugar.
+#   docker compose -f docker-compose.local.yml up -d
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: cafeteria        # TROQUE pelo schema que o seu back usa (spring.datasource.url)
+      MYSQL_USER: developer
+      MYSQL_PASSWORD: developer
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      # Cria o schema/usuário do monitor (espelha a infra: mesmo MySQL, schema separado)
+      - ./init-monitor.sql:/docker-entrypoint-initdb.d/01-monitor.sql:ro
+      # Se você tem um .sql com as tabelas da cafeteria, descomente e ajuste o caminho:
+      # - ./caminho/do/seu-script.sql:/docker-entrypoint-initdb.d/02-cafeteria.sql:ro
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    environment:
+      RABBITMQ_DEFAULT_USER: kento     # "guest" não aceita conexões vindas de fora do container
+      RABBITMQ_DEFAULT_PASS: kento
+    ports:
+      - "5672:5672"
+      - "15672:15672"                  # painel: http://localhost:15672 (kento / kento)
+
+volumes:
+  mysql_data:
